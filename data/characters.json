@@ -1,17 +1,17 @@
 [
   {
-    "name": "",
-    "age": 0,
-    "photo": "url"
+    "name": "сыймык",
+    "age": 15,
+    "person_photo": "https://i.ibb.co/7JhPpG06/5289605718472336194.jpg"
   },
   {
-    "name": "",
-    "age": 0,
-    "photo": "url"
+    "name": "роналду",
+    "age": 42,
+    "person_photo": "https://i.pinimg.com/736x/20/e3/f3/20e3f3604c9a0b88ce7d5821eb77e4b5.jpg"
   },
   {
-    "name": "",
-    "age": 0,
-    "photo": "url"
+    "name": "месси",
+    "age": 40,
+    "person_photo": "https://i.pinimg.com/originals/82/4c/42/824c42789a4b452327e5475a061b6061.jpg"
   }
 ]

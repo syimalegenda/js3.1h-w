@@ -1,79 +1,72 @@
-    const gmailInput = document.querySelector('#gmail_input')
-    const gmailButton = document.querySelector('#gmail_button')
-    const gmailResult = document.querySelector('#gmail_result')
+const gmailInput = document.querySelector("#gmail_input");
+const gmailButton = document.querySelector("#gmail_button");
+const gmailResult = document.querySelector("#gmail_result");
 
-    const regEx = /^[a-zA-Z0-9._%+-]+@gmail\.com$/
+const regEx = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
 
-    gmailButton.addEventListener('click', () => {
-        if (regEx.test(gmailInput.value)){
-            gmailResult.style.color = "green";
-            gmailResult.textContent = "ok"
-        }else{ gmailResult.style.color = "red";
-               gmailResult.textContent = "not ok"
+gmailButton.addEventListener("click", () => {
+  if (regEx.test(gmailInput.value)) {
+    gmailResult.style.color = "green";
+    gmailResult.textContent = "ok";
+  } else {
+    gmailResult.style.color = "red";
+    gmailResult.textContent = "not ok";
+  }
+});
 
-        }
-    })
+const parentBlock = document.querySelector(".parent_block");
+const childBlock = document.querySelector(".child_block");
 
+let positionX = 0;
+let positionY = 0;
 
-    const parentBlock = document.querySelector('.parent_block')
-    const childBlock = document.querySelector('.child_block')
-
-    let positionX = 0;
-    let positionY = 0;
-
-    const maxHeight = parentBlock.clientHeight - childBlock.clientHeight
-    const maxWidth = parentBlock.clientWidth - childBlock.clientWidth;
+const maxHeight = parentBlock.clientHeight - childBlock.clientHeight;
+const maxWidth = parentBlock.clientWidth - childBlock.clientWidth;
 const recursion = () => {
-    if (positionX < maxWidth && (positionY === 0)) {
-        positionX++
-        childBlock.style.left = `${positionX
-        }px`
-    }
+  if (positionX < maxWidth && positionY === 0) {
+    positionX++;
+    childBlock.style.left = `${positionX}px`;
+  } else if (positionY < maxHeight && positionX >= maxWidth) {
+    positionY++;
+    childBlock.style.top = `${positionY}px`;
+  } else if (positionY >= maxHeight && positionX > 0) {
+    positionX--;
+    childBlock.style.left = `${positionX}px`;
+  } else if (positionX === 0 && positionY > 0) {
+    positionY--;
+    childBlock.style.top = `${positionY}px`;
+  }
+  requestAnimationFrame(recursion);
+};
 
-        else if (positionY < maxHeight && (positionX >= maxWidth)){
-            positionY++
-            childBlock.style.top = `${positionY
-            }px`
-            
-            
-        }
-        else if(positionY >= maxHeight && (positionX > 0)){
-            positionX--
-            childBlock.style.left = `${positionX}px`
-        }
+recursion();
 
-        else if (positionX === 0 && positionY > 0){
-            positionY--
-            childBlock.style.top = `${positionY}px`
-        }
-        requestAnimationFrame(recursion)
-    }
-
-recursion()
-
-
-const start = document.querySelector('#start')
-const stop = document.querySelector('#stop')
-const reset = document.querySelector('#reset')
-const time = document.querySelector('#seconds')
+const start = document.querySelector("#start");
+const stop = document.querySelector("#stop");
+const reset = document.querySelector("#reset");
+const time = document.querySelector("#seconds");
 
 let counter = 0;
-let interval
+let interval;
 
-start.addEventListener('click', () => {clearInterval(interval); interval = setInterval(() => {counter++
-    time.textContent = counter
-    
-}, 1000 );})
+start.addEventListener("click", () => {
+  clearInterval(interval);
+  interval = setInterval(() => {
+    counter++;
+    time.textContent = counter;
+  }, 1000);
+});
 
+stop.addEventListener("click", () => {
+  clearInterval(interval);
+});
 
-    stop.addEventListener('click', () => { clearInterval (interval)})
+reset.addEventListener("click", () => {
+  clearInterval(interval);
+  counter = 0;
+  time.textContent = counter;
+});
 
-    reset.addEventListener('click', () => { clearInterval (interval) ;counter = 0; time.textContent = counter})
-    
-    
-
-
-    
 function delay(value, ms, shouldFail = false) {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
@@ -84,10 +77,9 @@ function delay(value, ms, shouldFail = false) {
   });
 }
 
-
 delay(1, 500)
   .then((num) => {
-    console.log("Шаг 1:", num); 
+    console.log("Шаг 1:", num);
     return delay(num + 1, 500, true);
   })
   .then((num2) => {
@@ -104,8 +96,6 @@ delay(1, 500)
     console.log("Цепочка завершена (finally)");
   });
 
-
-
 async function runSecondTask() {
   try {
     const first = await delay(1, 500);
@@ -121,7 +111,7 @@ async function runSecondTask() {
   } finally {
     console.log("Конец цепочки");
   }
-const items = ["a", "b", "c", "d"];
+  const items = ["a", "b", "c", "d"];
   const results = [];
 
   for (const item of items) {
@@ -136,7 +126,6 @@ const items = ["a", "b", "c", "d"];
   console.log("Итог по массиву:", results);
 }
 async function runThirdTask() {
-
   try {
     const all = await Promise.all([
       delay("первый", 300),
@@ -148,7 +137,6 @@ async function runThirdTask() {
   } catch (err) {
     console.log("Promise.all прервался:", err.message);
   }
-
 
   const settled = await Promise.allSettled([
     delay("первый", 300),
@@ -184,3 +172,29 @@ async function runTasks() {
 }
 
 runTasks();
+
+const charactersList = document.querySelector(".characters-list");
+
+const request = new XMLHttpRequest();
+request.open("GET", "../data/characters.json");
+request.setRequestHeader("Content-type", "application/json");
+request.send();
+
+request.onload = () => {
+  const characters = JSON.parse(request.response);
+
+  characters.forEach((person) => {
+    const card = document.createElement("div");
+    card.setAttribute("class", "character-card");
+
+    card.innerHTML = `
+            <div class="character-photo">
+                <img src="${person.person_photo}" alt="${person.name}">
+            </div>
+            <h3>${person.name}</h3>
+            <span>Возраст: ${person.age}</span>
+        `;
+
+    charactersList.append(card);
+  });
+};
