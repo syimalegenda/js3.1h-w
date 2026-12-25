@@ -198,3 +198,79 @@ request.onload = () => {
     charactersList.append(card);
   });
 };
+const regForm = document.querySelector('#reg-form')
+const agreeCheckbox = document.querySelector('#agree')
+const btnFormData = document.querySelector('#btn-formdata')
+const formStatus = document.querySelector('#form-status')
+
+const POSTS_URL = 'https://' + 'jsonplaceholder.typicode.com/posts'
+
+const validateForm = () => {
+    if (!agreeCheckbox.checked) {
+        formStatus.style.color = 'red'
+        formStatus.textContent = 'Поставьте галочку согласия на обработку данных!'
+        return false
+    }
+
+    const formData = new FormData(regForm)
+    for (const [key, value] of formData.entries()) {
+        if (!value.trim()) {
+            formStatus.style.color = 'red'
+            formStatus.textContent = `Заполните поле: ${key}`
+            return false
+        }
+    }
+
+    return true
+}
+
+const sendRequest = async (options) => {
+    try {
+        formStatus.style.color = 'orange'
+        formStatus.textContent = 'Отправка...'
+
+        const response = await fetch(POSTS_URL, options)
+
+        if (!response.ok) {
+            throw new Error(`Ошибка сервера: ${response.status}`)
+        }
+
+        const result = await response.json()
+        console.log('Ответ сервера:', result)
+
+        formStatus.style.color = 'lime'
+        formStatus.textContent = 'Успешно отправлено!'
+        regForm.reset()
+    } catch (error) {
+        console.error('Ошибка отправки:', error)
+        formStatus.style.color = 'red'
+        formStatus.textContent = error.message || 'Ошибка сети при отправке запроса'
+    }
+}
+
+regForm.addEventListener('submit', (event) => {
+    event.preventDefault()
+    if (!validateForm()) return
+
+    const formData = new FormData(regForm)
+    const jsonData = Object.fromEntries(formData.entries())
+
+    sendRequest({
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(jsonData)
+    })
+})
+
+btnFormData.addEventListener('click', () => {
+    if (!validateForm()) return
+
+    const formData = new FormData(regForm)
+
+    sendRequest({
+        method: 'POST',
+        body: formData
+    })
+})

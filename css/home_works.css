@@ -227,3 +227,55 @@
     height: 100%;
     object-fit: cover;
 }
+.reg_block {
+    background: black;
+    padding: 80px 0;
+}
+
+.reg_form {
+    max-width: 400px;
+    margin: 40px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.reg_form input[type="text"],
+.reg_form input[type="email"],
+.reg_form input[type="password"],
+.reg_form input[type="number"],
+.reg_form select {
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--orange);
+    color: white;
+    font-size: 16px;
+}
+
+.reg_form select option {
+    background: black;
+    color: white;
+}
+
+.agree_label {
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.reg_buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.reg_buttons .btn {
+    width: 100%;
+}
+
+#form-status {
+    text-align: center;
+    font-size: 16px;
+    color: white;
+}

@@ -82,6 +82,30 @@
             </div>
         </div>
     </div>
+    <div class="reg_block">
+        <div class="container">
+            <h3>Registration Form</h3>
+            <form id="reg-form" class="reg_form">
+                <input type="text" name="name" placeholder="Name">
+                <input type="email" name="email" placeholder="Email">
+                <input type="password" name="password" placeholder="Password">
+                <input type="number" name="age" placeholder="Age">
+                <select name="gender">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+                <label class="agree_label">
+                    <input type="checkbox" id="agree">
+                    Согласен на обработку данных
+                </label>
+                <div class="reg_buttons">
+                    <button type="submit" class="btn" id="btn-json">Send JSON</button>
+                    <button type="button" class="btn" id="btn-formdata">Send FormData</button>
+                </div>
+                <span id="form-status"></span>
+            </form>
+        </div>
+    </div>
 
     <div class="footer">
         <div class="container">
